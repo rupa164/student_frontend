@@ -65,7 +65,7 @@ export const getDashboard = () => API.get('/api/students/dashboard');
 
 // ── Admin – Students ──────────────────────────────────────────────────────────
 export const getAllStudents = (q = '') =>
-  API.get('/api/students', { params: q ? { q } : {} });
+  API.get('/api/students', { params: { ...(q ? { q } : {}), limit: 1000 } });
 
 export const addStudent = (payload) =>
   API.post('/api/students', payload);
